@@ -9,7 +9,7 @@
 
             <img class="rounded-circle article-img flex-shrink-0"
                  src="{{ post.author.image_path }}"
-                 alt="{{ post.author }}'s profile picture"
+                 alt="{{ post.author.username }}'s profile picture"
                  width="64"
                  height="64"
                  loading="lazy">
@@ -18,7 +18,7 @@
 
                 <div class="article-metadata mb-2">
 
-                    <a class="me-2" href="{{ url_for('user_posts_page', user_id=post.author.id) }}">
+                    <a class="me-2" href="{{ url_for('user_posts_page', user_id = post.user_id) }}">
                         {{ post.author.username }}</a>
 
                     <small class="text-body-secondary">
@@ -31,6 +31,7 @@
 
                 <p class="article-content">{{ post.content }}</p>
 
+                {% if post.user_id == current_user.id %}
                 <div id="postActions"
                      class="post-actions mt-3 pt-3 border-top d-none">
 
@@ -47,7 +48,7 @@
                             data-bs-target="#deleteModal">
                         Delete Post
                     </button>
-
+                {% endif %}
                 </div>
 
             </div>
@@ -197,7 +198,7 @@
 
 {% endblock content %}
 
-{% block scripts %}
+<!-- {% block scripts %}
 
     <script type="module">
 
@@ -413,4 +414,4 @@
 
     </script>
 
-{% endblock scripts %}
+{% endblock scripts %} -->
