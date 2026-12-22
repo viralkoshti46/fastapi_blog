@@ -9,21 +9,30 @@ class UserBase(BaseModel):
 
 
 class UserCreate(UserBase):
-    pass
+    password: str = Field(min_length=8)
 
 
-class UserResponse(UserBase):
+class UserPublic(BaseModel):
     id: int
+    username: str
     image_file: str | None = None
     image_path: str | None = None
 
     model_config = ConfigDict(from_attributes=True)
 
 
+class UserPrivate(UserPublic):
+    email: EmailStr
+
+
 class UserUpdate(BaseModel):
     username: str | None = Field(default=None, min_length=1, max_length=50)
     email: EmailStr | None = Field(default=None, max_length=120)
-    image_file: str | None = Field(default=None, min_length=1, max_length=200)
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
 
 class PostBase(BaseModel):
@@ -34,7 +43,7 @@ class PostBase(BaseModel):
 
 
 class PostCreate(PostBase):
-    user_id: int
+    pass
 
 
 class PostUpdate(PostBase):
@@ -49,5 +58,13 @@ class PostResponse(PostBase):
     id: int
     date_posted: datetime
     user_id: int
-    author: UserResponse
+    author: UserPublic
     model_config = ConfigDict(from_attributes=True)
+
+
+class PaginatedPostsResponse(BaseModel):
+    posts: list[PostResponse]
+    total: int
+    skip: int
+    limit: int
+    has_more: bool
