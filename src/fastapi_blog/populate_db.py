@@ -412,4 +412,7 @@ if __name__ == "__main__":
         help="Delete existing users, posts, and password reset tokens before seeding.",
     )
     args = parser.parse_args()
-    asyncio.run(run(args.reset))
+    asyncio.run(
+        run(args.reset),
+        loop_factory=asyncio.SelectorEventLoop,
+    )

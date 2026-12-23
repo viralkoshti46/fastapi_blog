@@ -16,7 +16,7 @@ from sqlalchemy.orm import selectinload
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import models
-from .database import get_db, engine, Base
+from .database import get_db, engine
 
 from .routers import posts, users
 
@@ -25,9 +25,6 @@ from .config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # startup
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     yield
     # shutdown
     await engine.dispose()
