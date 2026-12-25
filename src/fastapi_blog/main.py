@@ -32,7 +32,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="FastAPI Blog", version="1.0.0", lifespan=lifespan)
 app.mount("/static", StaticFiles(directory="src/fastapi_blog/static"), name="static")
-app.mount("/media", StaticFiles(directory="src/fastapi_blog/media"), name="media")
+# app.mount("/media", StaticFiles(directory="src/fastapi_blog/media"), name="media")
 templates = Jinja2Templates(directory="src/fastapi_blog/templates")
 
 app.include_router(users.router, prefix="/api/users", tags=["Users"])

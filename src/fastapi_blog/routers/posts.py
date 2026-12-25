@@ -94,7 +94,7 @@ async def update_post_partial(
     for field, value in update_data.items():
         setattr(post, field, value)
 
-    db.commit()
+    await db.commit()
     await db.refresh(post)
     return post
 
